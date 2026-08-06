@@ -43,11 +43,11 @@ def run_cross_camera_demo():
     global_id = transition.global_vehicle_id
 
     print(f"\n[STEP 2: CROSS-CAMERA ENGINE PREDICTION & GLOBAL ID ASSIGNMENT]")
-    print(f"  ✓ Assigned Global Vehicle ID: {global_id}")
-    print(f"  ✓ Target Adjacent Camera: {transition.target_camera_id} (NH-44 KM 214)")
-    print(f"  ✓ Distance: 4.0 km")
-    print(f"  ✓ Estimated Travel Time: {transition.estimated_travel_time_sec:.1f} seconds")
-    print(f"  ✓ Transition Status: {transition.status}")
+    print(f"  [+] Assigned Global Vehicle ID: {global_id}")
+    print(f"  [+] Target Adjacent Camera: {transition.target_camera_id} (NH-44 KM 214)")
+    print(f"  [+] Distance: 4.0 km")
+    print(f"  [+] Estimated Travel Time: {transition.estimated_travel_time_sec:.1f} seconds")
+    print(f"  [+] Transition Status: {transition.status}")
 
     # Step 3: Vehicle in transit between Camera A and Camera B
     print(f"\n[STEP 3: VEHICLE IN TRANSIT BETWEEN CAMERAS]")
@@ -76,9 +76,9 @@ def run_cross_camera_demo():
     )
 
     print(f"\n[STEP 5: CROSS-CAMERA MATCHING & CONTINUITY VERIFICATION]")
-    print(f"  ✓ Matched Global Vehicle ID: {matched_global_id}")
-    print(f"  ✓ Match Confirmed: {matched_global_id == global_id}")
-    print(f"  ✓ Transition Status: {resolved_trans.status}")
+    print(f"  [+] Matched Global Vehicle ID: {matched_global_id}")
+    print(f"  [+] Match Confirmed: {matched_global_id == global_id}")
+    print(f"  [+] Transition Status: {resolved_trans.status}")
 
     # Step 6: Final Global Track Dossier
     final_track = engine.get_global_track(matched_global_id)

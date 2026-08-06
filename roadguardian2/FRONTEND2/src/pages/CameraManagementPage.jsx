@@ -64,43 +64,43 @@ const CameraManagementPage = () => {
   }, []);
 
   return (
-    <div className="space-y-5 max-w-6xl mx-auto bg-white text-black font-['IBM_Plex_Sans',Arial,sans-serif]">
+    <div className="space-y-5 max-w-6xl mx-auto text-[#4B3628] font-[IBM_Plex_Sans,'Segoe_UI',Arial,sans-serif]">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-300 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8C3AF] pb-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-black font-['IBM_Plex_Sans',Arial,sans-serif]">
+          <h1 className="text-xl font-bold uppercase tracking-tight text-[#6B4E3D]">
             CAMERA MANAGEMENT & HEALTH MONITORING TERMINAL
           </h1>
-          <p className="mt-1 text-sm text-gray-600 leading-6 font-['IBM_Plex_Sans',Arial,sans-serif]">
+          <p className="mt-1 text-xs text-[#7A5A43] leading-5">
             Module 2 & Module 3: Real-time CCTV camera status, edge device
             telemetry, and frame heartbeat monitoring across National Highways.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-['IBM_Plex_Mono',monospace]">
-          <span className="px-3 py-1 rounded border border-green-300 bg-green-100 text-green-800 font-semibold">
+        <div className="flex items-center gap-2 text-xs font-mono">
+          <span className="px-3 py-1 rounded-lg border border-[#A7F3D0] bg-[#E6F4EA] text-[#166534] font-bold">
             3 ONLINE
           </span>
-          <span className="px-3 py-1 rounded border border-yellow-300 bg-yellow-100 text-yellow-800 font-semibold">
+          <span className="px-3 py-1 rounded-lg border border-[#FDE68A] bg-[#FEF3C7] text-[#92400E] font-bold">
             1 MAINTENANCE
           </span>
-          <span className="px-3 py-1 rounded border border-gray-300 bg-gray-200 text-black font-semibold">
+          <span className="px-3 py-1 rounded-lg border border-[#D5C2B1] bg-[#EFE3D3] text-[#7A5A43] font-bold">
             0 OFFLINE
           </span>
         </div>
       </div>
 
-      {/* Module 4 */}
-      <div className="bg-black border border-gray-700 rounded p-4">
-        <div className="flex justify-between items-center border-b border-gray-700 pb-2">
-          <span className="uppercase tracking-wider text-sm font-bold text-white font-['IBM_Plex_Sans',Arial,sans-serif]">
+      {/* Module 4 Edge Description Box */}
+      <div className="bg-[#6B4E3D] text-[#FFF8F1] border border-[#5A3E2E] rounded-xl p-4 shadow-sm">
+        <div className="flex justify-between items-center border-b border-[#8A634C] pb-2">
+          <span className="uppercase tracking-wider text-xs font-bold text-white font-sans">
             Module 4: Distributed Edge Processing Architecture
           </span>
-          <span className="text-[11px] text-gray-300 font-['IBM_Plex_Mono',monospace]">
+          <span className="text-[11px] text-[#E9DCCF] font-mono">
             YOLOv11 & ByteTrack Edge Nodes
           </span>
         </div>
-        <p className="mt-3 text-sm leading-6 text-gray-200 font-['IBM_Plex_Sans',Arial,sans-serif]">
+        <p className="mt-2.5 text-xs leading-5 text-[#F6EEE2] font-sans">
           YOLO Detection and ByteTrack multi-object tracking execute locally on
           Edge AI nodes (Jetson / Edge Devices). Only verified candidates,
           telemetry metadata and keyframe evidence packages are transmitted to
@@ -109,10 +109,10 @@ const CameraManagementPage = () => {
       </div>
 
       {/* Camera Table */}
-      <div className="bg-white border border-gray-300 rounded p-4">
+      <div className="bg-[#FCF8F2] border border-[#E3D4C4] rounded-xl p-4 shadow-sm space-y-3">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-['IBM_Plex_Mono',monospace]">
-            <thead className="bg-black text-white uppercase text-[11px]">
+          <table className="w-full text-left text-xs font-mono">
+            <thead className="bg-[#EFE3D3] text-[#6B4E3D] uppercase text-[10px] font-bold border-b border-[#D5C2B1]">
               <tr>
                 <th className="px-3 py-3">Camera ID</th>
                 <th className="px-3 py-3">Highway / Road</th>
@@ -124,30 +124,29 @@ const CameraManagementPage = () => {
               </tr>
             </thead>
 
-            {/* FIX: Properly wrap the mapped rows inside the tbody */}
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-[#E3D4C4] text-[#4B3628]">
               {cameras.map((cam) => (
                 <tr
                   key={cam.camera_id}
-                  className="hover:bg-gray-100 transition-colors duration-150"
+                  className="hover:bg-[#F3E6D7] transition-colors duration-150"
                 >
                   {/* Camera ID */}
-                  <td className="px-3 py-3 font-semibold text-black">
+                  <td className="px-3 py-3 font-bold text-[#6B4E3D]">
                     {cam.camera_id}
                   </td>
 
                   {/* Highway */}
-                  <td className="px-3 py-3 font-semibold text-black">
+                  <td className="px-3 py-3 font-semibold text-[#8A634C]">
                     {cam.highway_code}
                   </td>
 
                   {/* Location */}
-                  <td className="px-3 py-3 font-['IBM_Plex_Sans',Arial,sans-serif] text-gray-700">
+                  <td className="px-3 py-3 font-sans text-[#4B3628]">
                     {cam.location_marker}
                   </td>
 
                   {/* Edge Node IP */}
-                  <td className="px-3 py-3 text-gray-600 font-['IBM_Plex_Mono',monospace]">
+                  <td className="px-3 py-3 text-[#7A5A43] font-mono">
                     {cam.edge_node_ip}
                   </td>
 
@@ -156,10 +155,10 @@ const CameraManagementPage = () => {
                     <span
                       className={`inline-flex items-center px-2 py-1 rounded text-[10px] font-bold border ${
                         cam.status === "ONLINE"
-                          ? "bg-green-100 text-green-800 border-green-300" // Changed to Green
+                          ? "bg-[#E6F4EA] text-[#166534] border-[#A7F3D0]"
                           : cam.status === "MAINTENANCE"
-                          ? "bg-yellow-100 text-yellow-800 border-yellow-300" // Changed to Yellow
-                          : "bg-gray-200 text-black border-gray-300"
+                          ? "bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]"
+                          : "bg-[#EFE3D3] text-[#7A5A43] border-[#D5C2B1]"
                       }`}
                     >
                       ● {cam.status}
@@ -167,14 +166,14 @@ const CameraManagementPage = () => {
                   </td>
 
                   {/* Edge Telemetry */}
-                  <td className="px-3 py-3 text-gray-600 font-['IBM_Plex_Mono',monospace]">
+                  <td className="px-3 py-3 text-[#7A5A43] font-mono">
                     {cam.fps > 0
                       ? `${cam.fps} FPS (${cam.latency_ms}ms)`
                       : "Stream Paused"}
                   </td>
 
                   {/* Last Heartbeat */}
-                  <td className="px-3 py-3 text-gray-600 font-['IBM_Plex_Mono',monospace]">
+                  <td className="px-3 py-3 text-[#7A5A43] font-mono">
                     {cam.last_active}
                   </td>
                 </tr>

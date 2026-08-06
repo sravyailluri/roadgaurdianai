@@ -1,9 +1,10 @@
 from fastapi import APIRouter
-from app.api.endpoints import dashboard, incidents, cameras, vehicles, upload, analyze, live, dispatch, scene, health, reports, highways, audit
+from app.api.endpoints import dashboard, incidents, cameras, vehicles, upload, analyze, live, dispatch, scene, health, reports, highways, audit, auth
 
 api_router = APIRouter()
 
 # Base routes
+api_router.include_router(auth.router, prefix="/auth", tags=["Authentication & Operators"])
 api_router.include_router(dashboard.router, prefix="/dashboard", tags=["Dashboard"])
 api_router.include_router(incidents.router, prefix="/incidents", tags=["Incidents"])
 api_router.include_router(incidents.router, prefix="/incident", tags=["Incident Intelligence Engine"])
@@ -20,6 +21,7 @@ api_router.include_router(highways.router, prefix="/highways", tags=["Multi-High
 api_router.include_router(audit.router, prefix="/audit", tags=["System Audit Trail"])
 
 # Versioned /v1/ alias routes for complete compatibility
+api_router.include_router(auth.router, prefix="/v1/auth", tags=["Auth V1"])
 api_router.include_router(dashboard.router, prefix="/v1/dashboard", tags=["Dashboard V1"])
 api_router.include_router(incidents.router, prefix="/v1/incidents", tags=["Incidents V1"])
 api_router.include_router(incidents.router, prefix="/v1/incident", tags=["Incident V1"])

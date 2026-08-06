@@ -10,26 +10,29 @@ def init_db():
     
     # Check if seed data exists
     if db.query(Camera).first():
-        db.close()
-        return
+        # Clear old seed data with US highway names to replace with NHAI Indian highways
+        db.query(Incident).delete()
+        db.query(Vehicle).delete()
+        db.query(Camera).delete()
+        db.commit()
 
-    # Seed Cameras
+    # Seed Cameras with NHAI Indian Highways
     cameras = [
-        Camera(camera_name="CAM-01 [I-95 North Mile 42]", location="I-95 N - Exit 14 Interchange", latitude=38.8951, longitude=-77.0364, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam1"),
-        Camera(camera_name="CAM-02 [I-95 South Mile 45]", location="I-95 S - Toll Plaza", latitude=38.8910, longitude=-77.0420, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam2"),
-        Camera(camera_name="CAM-03 [US-1 East Junction]", location="US-1 E - Bridge Approach", latitude=38.8980, longitude=-77.0310, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam3"),
-        Camera(camera_name="CAM-04 [I-495 Beltway Inner]", location="I-495 Inner Loop - Overpass 9", latitude=38.9020, longitude=-77.0500, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam4"),
-        Camera(camera_name="CAM-05 [I-495 Beltway Outer]", location="I-495 Outer Loop - Exit 33", latitude=38.8850, longitude=-77.0250, status="OFFLINE", stream_url="rtsp://live.roadguardian.io/stream/cam5"),
-        Camera(camera_name="CAM-06 [State Hwy 267 Connector]", location="State Hwy 267 - Mile 12", latitude=38.9100, longitude=-77.0600, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam6"),
+        Camera(camera_name="CAM-01 [NH-44 KM 210.0]", location="NH-44 KM 210", latitude=12.9716, longitude=77.5946, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam1"),
+        Camera(camera_name="CAM-02 [NH-44 KM 214.0]", location="NH-44 KM 214", latitude=12.9750, longitude=77.5980, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam2"),
+        Camera(camera_name="CAM-03 [NH-48 KM 45.0]", location="NH-48 KM 45", latitude=12.9800, longitude=77.6000, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam3"),
+        Camera(camera_name="CAM-04 [NH-16 KM 180.0]", location="NH-16 KM 180", latitude=12.9850, longitude=77.6050, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam4"),
+        Camera(camera_name="CAM-05 [NH-66 KM 92.0]", location="NH-66 KM 92", latitude=12.9900, longitude=77.6100, status="OFFLINE", stream_url="rtsp://live.roadguardian.io/stream/cam5"),
+        Camera(camera_name="CAM-06 [NH-44 Toll Plaza #04]", location="NH-44 Toll Plaza", latitude=12.9950, longitude=77.6150, status="ACTIVE", stream_url="rtsp://live.roadguardian.io/stream/cam6"),
     ]
     db.add_all(cameras)
     db.commit()
 
     # Refresh cameras to get IDs
-    c1 = db.query(Camera).filter_by(camera_name="CAM-01 [I-95 North Mile 42]").first()
-    c2 = db.query(Camera).filter_by(camera_name="CAM-02 [I-95 South Mile 45]").first()
-    c3 = db.query(Camera).filter_by(camera_name="CAM-03 [US-1 East Junction]").first()
-    c4 = db.query(Camera).filter_by(camera_name="CAM-04 [I-495 Beltway Inner]").first()
+    c1 = db.query(Camera).filter_by(location="NH-44 KM 210").first()
+    c2 = db.query(Camera).filter_by(location="NH-44 KM 214").first()
+    c3 = db.query(Camera).filter_by(location="NH-48 KM 45").first()
+    c4 = db.query(Camera).filter_by(location="NH-16 KM 180").first()
 
     now = datetime.utcnow()
 
@@ -55,3 +58,6 @@ def init_db():
 
     db.commit()
     db.close()
+
+if __name__ == '__main__':
+    init_db()

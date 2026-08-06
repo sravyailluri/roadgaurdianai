@@ -52,7 +52,7 @@ def get_dashboard_summary(db: Session = Depends(get_db)):
             {
                 "id": "ALT-1092",
                 "type": "CRITICAL_COLLISION",
-                "message": "High-confidence impact detected on CAM-01 (I-95 N)",
+                "message": "High-confidence impact detected on CAM-01 (NH-44 KM 214)",
                 "timestamp": "2 mins ago",
                 "severity": "CRITICAL"
             },

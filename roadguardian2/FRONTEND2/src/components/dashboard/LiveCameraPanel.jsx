@@ -3,23 +3,32 @@ import { HiVideoCamera, HiArrowsPointingOut, HiPlay, HiPause, HiSignal, HiEye } 
 import Badge from '../common/Badge';
 
 const LiveCameraPanel = ({ cameras = [] }) => {
-  const [selectedCam, setSelectedCam] = useState('CAM-01 [I-95 North Mile 42]');
+  const [selectedCam, setSelectedCam] = useState('CAM-01 [NH-44 KM 210]');
   const [isPlaying, setIsPlaying] = useState(true);
 
+  const videoMap = {
+    'CAM-01 [NH-44 KM 210]': '/videos/cam1.mp4',
+    'CAM-02 [NH-44 KM 214]': '/videos/cam2.mp4',
+    'CAM-03 [NH-48 KM 45]': '/videos/cam3.mp4',
+    'CAM-04 [NH-16 KM 180]': '/videos/cam4.mp4',
+  };
+
+  const currentVideo = videoMap[selectedCam] || '/videos/cam1.mp4';
+
   return (
-    <div className="glass-panel p-5 rounded-2xl border border-slate-800 relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+    <div className="bg-[#FCF8F2] p-5 rounded-xl border border-[#E3D4C4] relative overflow-hidden flex flex-col justify-between min-h-[420px] shadow-sm font-[IBM_Plex_Sans,'Segoe_UI',Arial,sans-serif] text-[#4B3628]">
       {/* Top Header Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 z-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 z-10 border-b border-[#D5C2B1] pb-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+          <div className="p-2 rounded-lg bg-[#EFE3D3] border border-[#D5C2B1] text-[#6B4E3D]">
             <HiVideoCamera className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold font-mono tracking-wide text-white flex items-center gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-[#6B4E3D] flex items-center gap-2">
               LIVE MONITORING FEED
               <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
             </h2>
-            <p className="text-xs text-slate-400 font-mono">Stream: {selectedCam}</p>
+            <p className="text-xs text-[#7A5A43]">Stream: {selectedCam}</p>
           </div>
         </div>
 
@@ -28,95 +37,52 @@ const LiveCameraPanel = ({ cameras = [] }) => {
           <select 
             value={selectedCam}
             onChange={(e) => setSelectedCam(e.target.value)}
-            className="bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:border-cyan-500"
+            className="bg-white border border-[#D5C2B1] text-xs font-mono text-[#4B3628] rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#6B4E3D] font-bold"
           >
-            {cameras.length > 0 ? (
-              cameras.map((c) => (
-                <option key={c.id} value={c.camera_name}>{c.camera_name}</option>
-              ))
-            ) : (
-              <>
-                <option>CAM-01 [I-95 North Mile 42]</option>
-                <option>CAM-02 [I-95 South Mile 45]</option>
-                <option>CAM-03 [US-1 East Junction]</option>
-                <option>CAM-04 [I-495 Beltway Inner]</option>
-              </>
-            )}
+            <option>CAM-01 [NH-44 KM 210]</option>
+            <option>CAM-02 [NH-44 KM 214]</option>
+            <option>CAM-03 [NH-48 KM 45]</option>
+            <option>CAM-04 [NH-16 KM 180]</option>
           </select>
 
           <button 
             onClick={() => setIsPlaying(!isPlaying)}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/30 transition-colors"
+            className="p-2 rounded-lg bg-[#EFE3D3] border border-[#D5C2B1] text-[#6B4E3D] hover:bg-[#E2D2BD] transition-colors cursor-pointer"
           >
             {isPlaying ? <HiPause className="w-4 h-4" /> : <HiPlay className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Video Viewport Area (High-Tech HUD Placeholder) */}
-      <div className="relative flex-1 rounded-xl bg-slate-950 border border-slate-800/80 overflow-hidden flex items-center justify-center min-h-[300px]">
-        {/* HUD Background Grid & Scanline */}
-        <div className="absolute inset-0 bg-hud-grid opacity-30 pointer-events-none" />
-        <div className="absolute inset-0 scanline pointer-events-none opacity-40" />
-
-        {/* HUD Crosshairs Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
-          <div className="w-48 h-48 border border-cyan-500 rounded-full flex items-center justify-center">
-            <div className="w-32 h-32 border border-cyan-400 border-dashed rounded-full" />
+      {/* Video Viewport Area */}
+      <div className="relative flex-1 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[320px]">
+        {isPlaying ? (
+          <video 
+            src={currentVideo} 
+            autoPlay 
+            loop 
+            muted 
+            playsInline 
+            className="w-full h-full max-h-[480px] object-cover"
+          />
+        ) : (
+          <div className="text-center font-mono text-slate-400 p-8">
+            <HiPause className="w-12 h-12 mx-auto text-amber-400 mb-2" />
+            <p className="text-xs font-bold text-white uppercase">Stream Paused</p>
           </div>
-          <div className="absolute w-full h-[1px] bg-cyan-500/30" />
-          <div className="absolute h-full w-[1px] bg-cyan-500/30" />
-        </div>
+        )}
 
         {/* HUD Top Left Telemetry Overlay */}
         <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-          <Badge variant="critical">REC 1080P // 60 FPS</Badge>
-          <div className="px-2 py-1 rounded bg-black/60 backdrop-blur-sm border border-slate-800 font-mono text-[11px] text-cyan-400">
-            LAT: 38.8951 N | LON: -77.0364 W
+          <Badge variant="active">REC 1080P // 30 FPS</Badge>
+          <div className="px-2.5 py-1 rounded bg-black/70 backdrop-blur-xs border border-slate-800 font-mono text-[11px] text-[#A7F3D0]">
+            NHAI CCTV // TELEMETRY OK
           </div>
         </div>
 
         {/* HUD Top Right Overlay */}
-        <div className="absolute top-4 right-4 z-10 font-mono text-[11px] text-slate-400 bg-black/60 px-3 py-1 rounded border border-slate-800">
-          STATUS: <span className="text-emerald-400 font-bold">STREAM ACTIVE</span>
-        </div>
-
-        {/* Mock Simulated Traffic / Object Bounding Box Overlay */}
-        <div className="absolute bottom-16 left-1/3 p-3 rounded border-2 border-cyan-400/80 bg-cyan-500/10 backdrop-blur-xs font-mono text-[10px] text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.3)] pointer-events-none animate-pulse">
-          <div className="flex items-center justify-between gap-2 border-b border-cyan-400/30 pb-1 mb-1">
-            <span>[TRACK_ID #TRK-9821]</span>
-            <span className="text-emerald-400">CAR 98.4%</span>
-          </div>
-          <div>SPD: 64.2 MPH | LANE 2</div>
-        </div>
-
-        {/* Center Main Placeholder Text */}
-        <div className="z-10 text-center px-4">
-          <div className="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-3 text-cyan-400 shadow-glow-cyan">
-            <HiEye className="w-8 h-8 animate-pulse" />
-          </div>
-          <h3 className="text-lg font-bold font-mono text-white tracking-wide">
-            LIVE HIGHWAY MONITORING FEED
-          </h3>
-          <p className="text-xs text-slate-400 font-mono mt-1 max-w-md">
-            YOLO Object Detection & ByteTrack tracking modules will process real-time RTSP frames in phase 2.
-          </p>
-        </div>
-
-        {/* HUD Bottom Telemetry Bar */}
-        <div className="absolute bottom-0 inset-x-0 h-10 bg-black/80 backdrop-blur-md border-t border-slate-800 px-4 flex items-center justify-between text-[11px] font-mono text-slate-400 z-10">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1 text-slate-300">
-              <HiSignal className="w-4 h-4 text-emerald-400" /> BANDWIDTH: 4.8 Mbps
-            </span>
-            <span className="hidden sm:inline">CODEC: H.264 / RTSP</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-cyan-400">AI DETECTOR: READY</span>
-            <button className="text-slate-400 hover:text-white transition-colors">
-              <HiArrowsPointingOut className="w-4 h-4" />
-            </button>
-          </div>
+        <div className="absolute top-4 right-4 z-10 font-mono text-[11px] text-slate-300 bg-black/70 px-3 py-1 rounded border border-slate-800 backdrop-blur-xs">
+          STATUS: <span className="text-[#A7F3D0] font-bold">STREAM ACTIVE</span>
         </div>
       </div>
     </div>

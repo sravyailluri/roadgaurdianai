@@ -5,10 +5,13 @@ const Sidebar = () => {
   const navItems = [
     { name: 'Dashboard', path: '/' },
     { name: 'Camera Feeds', path: '/live' },
+    { name: 'Offline Media Perception', path: '/offline' },
+    { name: 'Cross-Camera ReID', path: '/cross-camera' },
     { name: 'Camera Management', path: '/cameras' },
     { name: 'Incidents', path: '/incidents' },
     { name: 'Reports', path: '/reports' },
     { name: 'Settings & Health', path: '/settings' },
+    { name: 'Operator Login / Register', path: '/login' },
   ];
 
   return (

@@ -2,18 +2,18 @@ import React from 'react';
 
 const Badge = ({ variant = 'info', children, className = '' }) => {
   const variants = {
-    critical: 'bg-red-100 text-red-800 border-red-300 font-semibold',
-    high: 'bg-orange-100 text-orange-800 border-orange-300 font-semibold',
-    medium: 'bg-amber-100 text-amber-800 border-amber-300 font-medium',
-    low: 'bg-blue-100 text-blue-800 border-blue-300 font-medium',
-    active: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-semibold',
-    online: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-semibold',
-    offline: 'bg-slate-100 text-slate-700 border-slate-300 font-medium',
-    info: 'bg-blue-50 text-blue-700 border-blue-200 font-medium',
-    confirmed: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-semibold',
-    unverified: 'bg-amber-50 text-amber-800 border-amber-200 font-medium',
-    dismissed: 'bg-slate-100 text-slate-600 border-slate-300 font-medium',
-    warning: 'bg-amber-100 text-amber-800 border-amber-300 font-semibold',
+    critical: 'bg-[#FDE8E8] text-[#9B1C1C] border-[#F8B4B4] font-bold',
+    high: 'bg-[#FDE8E8] text-[#9B1C1C] border-[#F8B4B4] font-semibold',
+    medium: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A] font-semibold',
+    low: 'bg-[#EFE3D3] text-[#6B4E3D] border-[#D5C2B1] font-medium',
+    active: 'bg-[#E6F4EA] text-[#166534] border-[#A7F3D0] font-semibold',
+    online: 'bg-[#E6F4EA] text-[#166534] border-[#A7F3D0] font-semibold',
+    offline: 'bg-[#EFE3D3] text-[#7A5A43] border-[#D5C2B1] font-medium',
+    info: 'bg-[#EFE3D3] text-[#6B4E3D] border-[#D5C2B1] font-medium',
+    confirmed: 'bg-[#E6F4EA] text-[#166534] border-[#A7F3D0] font-semibold',
+    unverified: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A] font-medium',
+    dismissed: 'bg-[#EFE3D3] text-[#7A5A43] border-[#D5C2B1] font-medium',
+    warning: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A] font-semibold',
   };
 
   const safeVariant = typeof variant === 'string' ? variant.toLowerCase() : 'info';

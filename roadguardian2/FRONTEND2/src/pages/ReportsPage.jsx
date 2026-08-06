@@ -44,14 +44,14 @@ const ReportsPage = () => {
   };
 
   return (
-    <div className="space-y-5 max-w-5xl mx-auto text-slate-900 font-[IBM_Plex_Sans,'Segoe_UI',Arial,sans-serif]">
+    <div className="space-y-5 max-w-5xl mx-auto font-[IBM_Plex_Sans,'Segoe_UI',Arial,sans-serif] text-[#4B3628]">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-300 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8C3AF] pb-3">
         <div>
-          <h1 className="text-base font-semibold text-slate-900 tracking-tight">
-            Highway Incident Reports
+          <h1 className="text-xl font-bold uppercase text-[#6B4E3D] tracking-tight">
+            HIGHWAY INCIDENT REPORTS & ANALYTICS
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5 leading-5">
+          <p className="text-xs text-[#7A5A43] mt-1 leading-5">
             Generate and export official NHAI incident summaries and response telemetry.
           </p>
         </div>
@@ -60,14 +60,14 @@ const ReportsPage = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-sm font-semibold transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#EFE3D3] hover:bg-[#E2D2BD] border border-[#D5C2B1] text-[#6B4E3D] text-xs font-semibold transition-colors cursor-pointer"
           >
             Export CSV Data
           </button>
 
           <button
             onClick={handleDownloadPDF}
-            className="px-4 py-2 rounded bg-slate-700 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#6B4E3D] hover:bg-[#5A3E2E] text-white text-xs font-semibold transition-colors cursor-pointer shadow"
           >
             Download PDF Report
           </button>
@@ -75,34 +75,34 @@ const ReportsPage = () => {
       </div>
 
       {/* Timeframe Selector */}
-      <div className="flex items-center gap-2 p-1.5 bg-white border border-slate-300 rounded text-sm shadow-xs">
-        <span className="text-slate-600 font-semibold px-2">Timeframe:</span>
+      <div className="flex items-center gap-2 p-1.5 bg-[#FCF8F2] border border-[#E3D4C4] rounded-xl text-xs shadow-sm">
+        <span className="text-[#7A5A43] font-bold px-2">Timeframe:</span>
         <button
           onClick={() => setTimeframe('daily')}
-          className={`px-4 py-1.5 rounded font-semibold transition-all ${
+          className={`px-4 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
             timeframe === 'daily'
-              ? 'bg-slate-300 text-slate-900'
-              : 'text-slate-700 hover:bg-slate-100'
+              ? 'bg-[#6B4E3D] text-white shadow'
+              : 'text-[#6B4E3D] hover:bg-[#EFE3D3]'
           }`}
         >
           Daily Incidents
         </button>
         <button
           onClick={() => setTimeframe('weekly')}
-          className={`px-4 py-1.5 rounded font-semibold transition-all ${
+          className={`px-4 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
             timeframe === 'weekly'
-              ? 'bg-slate-300 text-slate-900'
-              : 'text-slate-700 hover:bg-slate-100'
+              ? 'bg-[#6B4E3D] text-white shadow'
+              : 'text-[#6B4E3D] hover:bg-[#EFE3D3]'
           }`}
         >
           Weekly Incidents
         </button>
         <button
           onClick={() => setTimeframe('monthly')}
-          className={`px-4 py-1.5 rounded font-semibold transition-all ${
+          className={`px-4 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
             timeframe === 'monthly'
-              ? 'bg-slate-300 text-slate-900'
-              : 'text-slate-700 hover:bg-slate-100'
+              ? 'bg-[#6B4E3D] text-white shadow'
+              : 'text-[#6B4E3D] hover:bg-[#EFE3D3]'
           }`}
         >
           Monthly Incidents
@@ -110,64 +110,64 @@ const ReportsPage = () => {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-        <div className="p-4 rounded bg-white border border-slate-300 space-y-1 shadow-xs">
-          <span className="text-slate-500 uppercase font-semibold text-[11px]">Total Incidents</span>
-          <p className="text-xl font-semibold text-slate-900">{current.totalIncidents}</p>
-          <span className="text-slate-500">{current.period}</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div className="p-4 rounded-xl bg-[#FCF8F2] border border-[#E3D4C4] space-y-1 shadow-sm">
+          <span className="text-[#7A5A43] uppercase font-bold text-[11px]">Total Incidents</span>
+          <p className="text-xl font-bold text-[#6B4E3D]">{current.totalIncidents}</p>
+          <span className="text-[#7A5A43]">{current.period}</span>
         </div>
 
-        <div className="p-4 rounded bg-white border border-slate-300 space-y-1 shadow-xs">
-          <span className="text-slate-500 uppercase font-semibold text-[11px]">Avg Response Time</span>
-          <p className="text-xl font-semibold text-black">{current.avgResponseTime}</p>
-          <span className="text-slate-500">Dispatch to Scene</span>
+        <div className="p-4 rounded-xl bg-[#FCF8F2] border border-[#E3D4C4] space-y-1 shadow-sm">
+          <span className="text-[#7A5A43] uppercase font-bold text-[11px]">Avg Response Time</span>
+          <p className="text-xl font-bold text-[#166534]">{current.avgResponseTime}</p>
+          <span className="text-[#7A5A43]">Dispatch to Scene</span>
         </div>
 
-        <div className="p-4 rounded bg-white border border-slate-300 space-y-1 shadow-xs">
-          <span className="text-slate-500 uppercase font-semibold text-[11px]">Vehicle Collisions</span>
-          <p className="text-xl font-semibold text-slate-900">{current.collisions}</p>
-          <span className="text-slate-500">Verified Collisions</span>
+        <div className="p-4 rounded-xl bg-[#FCF8F2] border border-[#E3D4C4] space-y-1 shadow-sm">
+          <span className="text-[#7A5A43] uppercase font-bold text-[11px]">Vehicle Collisions</span>
+          <p className="text-xl font-bold text-[#9B1C1C]">{current.collisions}</p>
+          <span className="text-[#7A5A43]">Verified Collisions</span>
         </div>
 
-        <div className="p-4 rounded bg-white border border-slate-300 space-y-1 shadow-xs">
-          <span className="text-slate-500 uppercase font-semibold text-[11px]">Resolution Rate</span>
-          <p className="text-xl font-semibold text-slate-900">{current.resolvedRate}</p>
-          <span className="text-slate-500">Closed & Cleared</span>
+        <div className="p-4 rounded-xl bg-[#FCF8F2] border border-[#E3D4C4] space-y-1 shadow-sm">
+          <span className="text-[#7A5A43] uppercase font-bold text-[11px]">Resolution Rate</span>
+          <p className="text-xl font-bold text-[#6B4E3D]">{current.resolvedRate}</p>
+          <span className="text-[#7A5A43]">Closed & Cleared</span>
         </div>
       </div>
 
       {/* Summary Table */}
-      <div className="bg-white border border-slate-300 rounded p-4 space-y-3 text-xs shadow-xs">
-        <h3 className="font-semibold text-slate-900 uppercase tracking-wider text-sm border-b border-slate-200 pb-2">
+      <div className="bg-[#FCF8F2] border border-[#E3D4C4] rounded-xl p-4 space-y-3 text-xs shadow-sm">
+        <h3 className="font-bold text-[#6B4E3D] uppercase tracking-wider text-xs border-b border-[#D5C2B1] pb-2">
           Incident Category Summary ({current.period})
         </h3>
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-100 border-b border-slate-300 text-slate-700 font-semibold uppercase text-sm">
+            <tr className="bg-[#EFE3D3] border-b border-[#D5C2B1] text-[#6B4E3D] font-bold uppercase text-[11px]">
               <th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Count</th>
               <th className="px-4 py-3">Avg Dispatch ETA</th>
               <th className="px-4 py-3">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 text-slate-800">
-            <tr>
-              <td className="px-4 py-3 font-semibold text-slate-900 text-sm">Vehicle Collision</td>
-              <td className="px-4 py-3 font-semibold text-slate-900 text-sm">{current.collisions}</td>
-              <td className="px-4 py-3 text-slate-600 text-sm">6.0 mins</td>
-              <td className="px-4 py-3"><span className="px-2.5 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold">Resolved</span></td>
+          <tbody className="divide-y divide-[#E3D4C4] text-[#4B3628]">
+            <tr className="hover:bg-[#F3E6D7] transition-colors">
+              <td className="px-4 py-3 font-semibold text-[#6B4E3D]">Vehicle Collision</td>
+              <td className="px-4 py-3 font-bold text-[#9B1C1C]">{current.collisions}</td>
+              <td className="px-4 py-3 text-[#7A5A43]">6.0 mins</td>
+              <td className="px-4 py-3"><span className="px-2.5 py-0.5 rounded bg-[#E6F4EA] text-[#166534] border border-[#A7F3D0] font-semibold">Resolved</span></td>
             </tr>
-            <tr>
-              <td className="px-4 py-3 font-semibold text-slate-900 text-sm">Stalled Vehicle / Shoulder Hazard</td>
-              <td className="px-4 py-3 font-semibold text-slate-900 text-sm">{current.stalledVehicles}</td>
-              <td className="px-4 py-3 text-slate-600 text-sm">7.2 mins</td>
-              <td className="px-4 py-3"><span className="px-2.5 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold">Resolved</span></td>
+            <tr className="hover:bg-[#F3E6D7] transition-colors">
+              <td className="px-4 py-3 font-semibold text-[#6B4E3D]">Stalled Vehicle / Shoulder Hazard</td>
+              <td className="px-4 py-3 font-bold text-[#8A634C]">{current.stalledVehicles}</td>
+              <td className="px-4 py-3 text-[#7A5A43]">7.2 mins</td>
+              <td className="px-4 py-3"><span className="px-2.5 py-0.5 rounded bg-[#E6F4EA] text-[#166534] border border-[#A7F3D0] font-semibold">Resolved</span></td>
             </tr>
-            <tr>
-              <td className="px-4 py-3 font-semibold text-slate-900 text-sm">Carriageway Debris</td>
-              <td className="px-4 py-3 font-semibold text-slate-900 text-sm">{current.debris}</td>
-              <td className="px-4 py-3 text-slate-600 text-sm">8.5 mins</td>
-              <td className="px-4 py-3"><span className="px-2.5 py-0.5 rounded bg-slate-200 text-slate-800 font-semibold">Resolved</span></td>
+            <tr className="hover:bg-[#F3E6D7] transition-colors">
+              <td className="px-4 py-3 font-semibold text-[#6B4E3D]">Carriageway Debris</td>
+              <td className="px-4 py-3 font-bold text-[#8A634C]">{current.debris}</td>
+              <td className="px-4 py-3 text-[#7A5A43]">8.5 mins</td>
+              <td className="px-4 py-3"><span className="px-2.5 py-0.5 rounded bg-[#E6F4EA] text-[#166534] border border-[#A7F3D0] font-semibold">Resolved</span></td>
             </tr>
           </tbody>
         </table>

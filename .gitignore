@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environment
+.env
+
+# Node
+node_modules/
+.vite/
+
+# Database
+*.db
+
+# Media
+uploads/
+vedios/
+*.mp4
+
+# Windows
+powershell.exe
+Thumbs.db
+
+# VS Code
+.vscode/
