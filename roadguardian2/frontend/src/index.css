@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F6EEE2;
+    color: #4B3628;
+    font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  }
+}
+
+/* Custom Scrollbar for Government VMS Software */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EADBCB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B38C6F;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8F684F;
+}
